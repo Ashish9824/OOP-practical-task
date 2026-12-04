@@ -38,7 +38,8 @@ int main() {
 
     return 0;
 }
-```[cite: 1]
+
+```
 
 ---
 
@@ -93,7 +94,8 @@ int main() {
 
     return 0;
 }
-```[cite: 1]
+
+```
 
 ---
 
@@ -143,7 +145,8 @@ int main() {
 
     return 0;
 }
-```[cite: 1, 2]
+
+```
 
 ---
 
@@ -197,7 +200,8 @@ int main() {
 
     return 0;
 }
-```[cite: 2]
+
+```
 
 ---
 
@@ -257,71 +261,5 @@ int main() {
 
     return 0;
 }
-```[cite: 2]
-
----
-
-### Bonus Challenge: Bank Account with Validation
-
-```cpp
-#include <iostream>
-#include <string>
-using namespace std;
-
-class BankAccount {
-private:
-    string accountHolder;
-    string accountNumber;
-    double balance;
-
-public:
-    BankAccount(string holder, string accNum, double initialBalance) {
-        accountHolder = holder;
-        accountNumber = accNum;
-        balance = (initialBalance >= 0) ? initialBalance : 0;
-    }
-
-    void deposit(double amount) {
-        if (amount < 0) {
-            cout << "Invalid deposit amount. Negative deposit rejected." << endl;
-            return;
-        }
-        balance += amount;
-        cout << "Deposited: " << amount << endl;
-    }
-
-    void withdraw(double amount) {
-        if (amount <= 0) {
-            cout << "Invalid withdrawal amount. Must be greater than zero." << endl;
-            return;
-        }
-        if (amount > balance) {
-            cout << "Insufficient Balance" << endl;
-            return;
-        }
-        balance -= amount;
-        cout << "Withdrawn: " << amount << endl;
-    }
-
-    double getBalance() const {
-        return balance;
-    }
-};
-
-int main() {
-    BankAccount acc("Rahul", "ACC1001", 5000);
-
-    cout << "Initial Balance: " << acc.getBalance() << endl;
-    acc.deposit(-500);
-    acc.deposit(2000);
-    acc.withdraw(0);
-    acc.withdraw(-200);
-    acc.withdraw(10000);
-    acc.withdraw(1000);
-    cout << "Final Balance: " << acc.getBalance() << endl;
-
-    return 0;
-}
-```[cite: 1, 2]
 
 ```
